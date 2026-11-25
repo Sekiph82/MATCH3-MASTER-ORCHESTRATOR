@@ -22,3 +22,11 @@ This file tracks **only orchestration setup**. All eight original repository TAS
 - [ ] MO-005: Audit original TASKS.md, Issues, PRs and current SHAs; classify dependency-safe READY/BLOCKED work.
 - [ ] MO-006: Verify a real nonconflicting delegated task and a separate independent QA receipt, without paid CI.
 - [ ] MO-007: Report periodically within active sessions; do not claim unattended/background service.
+
+
+## Codex ImageGen V3 integration (owner directive; open)
+
+- [ ] **IMG-V3-01 — Repository integration:** Route art requests to Visual Factory; shared persistent serialized queue across agents, deduplication and recovery; no new Claude subagent; audit cross-repo handoff and independent QA.
+- [ ] **IMG-V3-02 — Provider and safety:** Use global `codex-imagegen` local Windows CLI with owner's authenticated ChatGPT session only. No paid API fallback, no GitHub Actions, no secret logging. Detect unavailable CLI/auth/quota and stop safely. Use one shared persistent queue, bounded retries, exact request hashes, atomic outputs, explicit project routing and short Claude summaries. Never overwrite approved assets.
+- [ ] **IMG-V3-03 — Verification:** Read existing project contracts first; implement with tests for wrong-project routing, duplicate assets, failures and interrupted runs. Run real local Codex smoke test and application visual QA with screenshots; report exact SHA, test results and remaining blockers. Do not mark READY without required approval or claim live tests from mocks.
+- [ ] **IMG-V3-04 — Handoff:** Update this tracker after every cycle; commit/push verified changes and synchronize local checkout. Continue independent tasks autonomously; record genuine owner/credential/hardware blockers, no fabricated PASS.
