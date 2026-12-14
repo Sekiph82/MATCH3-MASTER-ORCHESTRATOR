@@ -13,7 +13,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 | Repository | Start | Now | Commits |
 |---|---|---|---|
 | [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 74202f5 | 36 |
-| [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 452a3b3 | 9 |
+| [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | c99514b | 11 |
 | [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
 | [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
 | [Garage_Legends](https://github.com/Sekiph82/Garage_Legends) | 197af95 | 50f1ef3 | 2 |
@@ -48,6 +48,7 @@ ENG-M24-006: IMPLEMENTED_PARTIAL. Real-Unity mutations: signature check skipped 
 | LFX-M07-006 load-independent CPU-budget test | 80dc9f9 | Python suite | see LFX TASKS.md row |
 | LFX-M14-005 offline release-package leak scanner (+2 QA rounds) | 764e0fc..2cfb878 | Python suite | see LFX TASKS.md row |
 | LFX-M14-007 reproducible local suite receipt (+2 QA rounds: redaction, pins) | fb22ff0..452a3b3 | focused 24/24; receipt sha256 5/5 OK, no username | PASS |
+| **LFX-M14-003** OTA/offline replay bound to Engine signed-manifest contract (MATCH3-CONTENT-V1, pinned Engine 74202f5; strict stdlib RSA PKCS#1 v1.5 verify with full-encoding compare; Engine-signed Coral starter manifests verify; Release channel refused) | f83d894, c99514b | full Python suite 443 OK (1 skipped) with Engine cross-check enabled; 5 mutations caught (builder) | CONDITIONAL (met) |
 
 LFX Unity stays NOT_RUN: an earlier Unity startup launched adb.exe; not re-launched until a desktop-only startup is verified. LFX-M14 gate still open.
 
@@ -101,7 +102,7 @@ All eight owner folders now sit on their repository's `origin/main` (ahead/behin
 | Repository | Before | Now | How |
 |---|---|---|---|
 | MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later 74202f5 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
-| Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3 | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
+| Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later c99514b | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
 | MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
 | Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
 | Garage_Legends | 1535189 | 50f1ef3 | Fast-forward; local CLAUDE.md edit kept. |
