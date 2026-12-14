@@ -90,3 +90,18 @@ ENG-M24, LFX-M14 and VUF-M11 still need independent PASS. No game is integrated 
 ## Master repository housekeeping
 
 The local master folder was not a git checkout and had diverged from GitHub since 2026-11-10. It is now linked to this repository on `main`. The diverged local content is preserved verbatim on branch `archive/local-snapshot-2026-11-10` (1de2bac); nothing was deleted.
+
+## Owner-local checkouts synchronized (owner request, 2026-12-14)
+
+All eight owner folders now sit on their repository's `origin/main` (ahead/behind 0/0). Nothing deleted: each previous HEAD is kept as local branch `backup/pre-sync-2026-12-14`; stashes untouched; uncommitted owner edits kept.
+
+| Repository | Before | Now | How |
+|---|---|---|---|
+| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
+| Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3 | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
+| MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
+| Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
+| Garage_Legends | 1535189 | 50f1ef3 | Fast-forward; local CLAUDE.md edit kept. |
+| Dino_Islands | f5a4342 | 51678c7 | Fast-forward; local CLAUDE.md edit kept. |
+| Wonder_Pop | dac333e | 2258c20 | Fast-forward; staged CLAUDE.md edit and stash kept. |
+| The_Fractured_Realms | 3814cf3 | e1d2d04 | Fast-forward; local CLAUDE.md edit kept. |
