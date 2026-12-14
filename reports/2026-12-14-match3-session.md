@@ -13,7 +13,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 | Repository | Start | Now | Commits |
 |---|---|---|---|
 | [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 22d3159 | 44 |
-| [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 493077b | 25 |
+| [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 03cead6 | 29 |
 | [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
 | [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
 | [Garage_Legends](https://github.com/Sekiph82/Garage_Legends) | 197af95 | 50f1ef3 | 2 |
@@ -60,6 +60,7 @@ ENG-M24-006: IMPLEMENTED_PARTIAL. Real-Unity mutations: signature check skipped 
 | LFX-M14-003 nits 3 (rogue-key rewrite documented, SIGNATURE_VERIFICATION_FAILED asserted, redacted log headers) | 4eec6c6, 22e2629 | in full suite below | PASS (via M14-012 rounds) |
 | **LFX-M14-012** optional future capabilities signoff: Engine constants read from pinned C# source (strict fail-closed extractor, 4 vendored files pinned by blob id at Engine a21cadc); timed/endless/competitions/leaderboards bound to Engine flags; ads/IAP/social/targeting `NOT_BOUND_IN_M14_012` (Engine deny gates recorded by blob id, not exhaustive); Wonder_Pop denies all six options even with an approval record; all five titles off; age bands untouched | 6029c7b..a02393a (3 QA rounds) | full suite 495 OK (1 skipped) normal and `-W error` with Engine cross-check; 8 mutations caught (builder) | round 1 CONDITIONAL (B2 wording) -> round 2 CONDITIONAL (B3 receipt field) -> round 3 CONDITIONAL (met) |
 | LFX-M14-012 nits (receipt walk matches `wonder_?pop` keys and requires exactly True/None; AgePrivacyMatrixGate and ExperimentAssignment recorded-not-parsed for behavioralTargeting; KidProfileGate IAP note corrected) | 6ff629e, 493077b | full suite 495 OK (1 skipped) normal and `-W error`; 2 mutations + 2 controls | CONDITIONAL (met) |
+| **LFX-M14-005** publish-time leak scan (Factory bundles packed into a deterministic in-memory zip and scanned by `release_binary_scan` inside `stage_release`; clean only on exit 0 plus a report matching sha256, member count, kind and empty findings; exit 1/2/3, exceptions and missing or inconsistent reports refuse staging; key-like fixtures built at runtime). Also M14-012 hyphen nit (`wonder[\s_-]?pop`) | 11dd9a4..03cead6 | full suite 514 OK (1 skipped) normal and `-W error`; no key material in diff; 3 mutations + hyphen mutation/control | CONDITIONAL (met) |
 
 LFX Unity stays NOT_RUN: an earlier Unity startup launched adb.exe; not re-launched until a desktop-only startup is verified. LFX-M14 gate still open.
 
@@ -115,7 +116,7 @@ All eight owner folders now sit on their repository's `origin/main` (ahead/behin
 | Repository | Before | Now | How |
 |---|---|---|---|
 | MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later 22d3159 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
-| Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later 493077b | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
+| Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later 03cead6 | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
 | MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
 | Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
 | Garage_Legends | 1535189 | 50f1ef3 | Fast-forward; local CLAUDE.md edit kept. |
