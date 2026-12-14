@@ -12,7 +12,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 
 | Repository | Start | Now | Commits |
 |---|---|---|---|
-| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 3ccc1e3 | 64 |
+| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | d137e15 | 65 |
 | [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | a44faf1 | 52 |
 | [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
 | [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
@@ -42,6 +42,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 | **ENG-M24-009** five-game demo contract (31 cases x 5 profiles through real runtime planners/gates: navigation Home->World->Chapter->Level->Result->Map, goals/moves/score, stars and unlock incl. 2-star gate, tasks, daily streak, soft economy; no ad or IAP step needed under shipped defaults; Wonder_Pop assert-only; five neutral Engine-authored demo packs, not Level Factory output; test-side stand-ins disclosed: chapters, prerequisites, star thresholds, scripted moves with no real board, verified flag, task/daily definitions, coin amounts) | e6d7af8..840a79c | Unity 3188/3188; 6 asserts PASS, tree clean; 66 negatives; runtime mutations D1-D5 killed | PASS (IMPLEMENTED_PARTIAL; backend/store sandbox and Drive evidence still open) |
 | ENG-M24-009 nits (adult ad-eligibility gate asserted as permits-but-not-activated for the four titles, matching M24-011; graph-construction refusal counted apart from navigation refusals; pack SHA and pack-neutrality tamper negatives built in a scratch clone; TASKS evidence at the merge SHA) | cd8f85e, 89be3c9 | Unity 3188/3188; 6 asserts PASS, tree clean; 72 negatives; 3 pack negatives | CONDITIONAL (met) |
 | **ENG-M24-004** telemetry and consent validation, source-only part (31 cases x 5 profiles over the real taxonomy, funnel, KPI, consent-analytics and tracking-denial gates with shipped defaults; zero transmission in 13 scenarios incl. default, consent denied, opt-out, ATT denied, child/minor and foreign consent record; consent withdrawn mid-session drops queued events and never resends them; adult explicit consent for the four titles reaches a test-only counting transport and is classified gate-permits/activation-not-verified, nothing activated; Wonder_Pop sends nothing; payload types carry no personal-data fields; the engine has no telemetry dispatcher, so the session composing the gates and the drop-on-withdrawal step are test-side and disclosed; plus M24-009 negative-script path hardening) | 6af54c2..3ccc1e3 | Unity 3219/3219; 7 asserts PASS, tree clean; 67 negatives; runtime mutations T1-T5 killed | PASS (IMPLEMENTED_PARTIAL) |
+| ENG-M24-004 QA nits N1-N6 (consent_denied fails on its own under the mutation; Wonder_Pop refusals of the tracking-denial and event-pipeline gates checked directly; finding 5 widened to randomized loot packs, social rank and forced store prompts; new finding 7: no runtime path maps the age model to the analytics consent basis; limits of the reflection and source-text checks stated; tests and TASKS only) | d137e15 | Unity 3219/3219; 7 asserts PASS, tree clean | CONDITIONAL (met) |
 
 Mutation checks (deliberately broken mechanics) failed the matrix as expected: L/T detection off -> 10 cases; refill empty -> 25; refill RNG drift -> 20; diagonal tie-break inverted -> 5 (real Unity); single-stage cascade -> 5 + 3 golden (real Unity). Negative receipts (define added, allowUnsafeCode flipped, ignored .cs) all FAIL the assert in real Unity.
 
@@ -136,7 +137,7 @@ All eight owner folders now sit on their repository's `origin/main` (ahead/behin
 
 | Repository | Before | Now | How |
 |---|---|---|---|
-| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later 3ccc1e3 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
+| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later d137e15 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
 | Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later a44faf1 | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
 | MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
 | Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
