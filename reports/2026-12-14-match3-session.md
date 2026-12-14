@@ -12,7 +12,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 
 | Repository | Start | Now | Commits |
 |---|---|---|---|
-| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | a21cadc | 42 |
+| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 22d3159 | 44 |
 | [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 69b2e8d | 15 |
 | [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
 | [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
@@ -35,6 +35,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 | **ENG-M24-006** LiveOps/content rollback slice (36 cases x 5 profiles: signed config promotion with owner approval, tamper/wrong-key rejection keeps last-known-good, v2->v1 rollback, offline fallback, expiry window edges, owner kill switch) + M24-001 nits | c450f4c..f637e45 | Unity 3053/3053 twice (XML sha256 529f1d79...); 006 and 001 asserts PASS; post-run diff: 0 compile-settings keys changed | CONDITIONAL (both conditions met) |
 | ENG-M24-006 follow-ups (pack rejections through real stage/promote flow, explicit reason asserts, until+1 edge, honest NOT_VERIFIED for trusted time and gate wiring) | 59c6f3b..74202f5 | Unity 3053/3053; 006 and 001 asserts PASS; 0 compile-settings keys changed | CONDITIONAL (met) |
 | **ENG-M17-012 + ENG-M17-006** progress/collection field-level merge (`ProgressMergeGate`, opt-in; per-level max stars, graph-checked unlock union, collection prefix-only, RewardLedger key union with balance rebuild; fail closed on premium/iap/ad_ssv (`PremiumReconciliationOnHold`), grant-time conflict, oversize merge; Wonder_Pop always `WonderPopMergeProhibited`) | d2b53ef..a21cadc (2 QA rounds) | Unity 3084/3084; M17 (31 cases), M24-006, M24-001 asserts PASS, tree clean; real-Unity mutations A/B/C/G killed | round 1 CONDITIONAL (blocking B1: paid keys auto-merged) -> round 2 PASS |
+| ENG-M17-012 nits (iap/ad_ssv checks split; per-sub-check real-Unity mutations G1/G2/G3 killed, G4 shown equivalent because the ledger balance never decreases; round-1 mutations A/B/C rerun at final SHA; closed paid-flow source set pinned (case 07); TASKS known limitations N3/N5/N6) | b0ad3d6, 22d3159 | Unity 3089/3089; M17 (36 cases), M24-006, M24-001 asserts PASS, tree clean | CONDITIONAL (met) |
 
 Mutation checks (deliberately broken mechanics) failed the matrix as expected: L/T detection off -> 10 cases; refill empty -> 25; refill RNG drift -> 20; diagonal tie-break inverted -> 5 (real Unity); single-stage cascade -> 5 + 3 golden (real Unity). Negative receipts (define added, allowUnsafeCode flipped, ignored .cs) all FAIL the assert in real Unity.
 
@@ -106,7 +107,7 @@ All eight owner folders now sit on their repository's `origin/main` (ahead/behin
 
 | Repository | Before | Now | How |
 |---|---|---|---|
-| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later a21cadc | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
+| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later 22d3159 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
 | Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later 69b2e8d | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
 | MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
 | Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
