@@ -13,7 +13,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 | Repository | Start | Now | Commits |
 |---|---|---|---|
 | [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 89be3c9 | 61 |
-| [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 9dc9046 | 42 |
+| [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | e2eefb2 | 47 |
 | [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
 | [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
 | [Garage_Legends](https://github.com/Sekiph82/Garage_Legends) | 197af95 | 50f1ef3 | 2 |
@@ -70,6 +70,7 @@ ENG-M24-006: IMPLEMENTED_PARTIAL. Real-Unity mutations: signature check skipped 
 | LFX-M14-005 nits (scan attestation registry: only objects registered after a real clean scan can be promoted, closing the dataclasses.replace seal-carry forgery; documented limit: private-registry access or another process is not covered, misuse guard not a security boundary; member counting enforces all scanner limits; refused steps read clean:false; remaining token-prefix test literals built at runtime) | 2ab497d, e724e03, 259846f | full suite 544 OK (1 skipped) normal and `-W error`; no key-like literal added; 2 mutations | CONDITIONAL (met) |
 | **LFX-M14-002** manifest signing writer (re-encodes and signs Engine content manifests through a caller-held in-memory signer; Release channel and META_OFFER refused before signing and re-checked after encoding; offer/commerce keys refused in every JSON-bearing file including Addressables catalogs, with duplicate-key refusal; input snapshotted once; optional pinned-key check refuses a rogue key with the same id; Engine-signed Coral starters re-encode byte-identically and round-trip through verify_manifest/offline_bootstrap_select; no key file/env/network access; production keys LFX-M14-006 still BLOCKED; offer metadata owner-reserved) | 3925d7a..d92f1ed (2 QA rounds) | full suite 566 OK (1 skipped) normal and `-W error`; 9 writer mutations killed; no key material in tree or evidence | round 1 FAIL (B1 catalog JSON not scanned, B2 duplicate keys hid offer keys) -> round 2 CONDITIONAL (met) |
 | LFX-M14-002 nits (BOM-prefixed UTF-8/16/32 JSON declared as another kind is now decoded and key-checked, a real gap found by the new tests; trusted_keys read once and capped at 16; Python/C# lower-casing parity and UTF-16-without-BOM recorded as NOT_VERIFIED) | eb6e55a, 47aabd7, 9dc9046 | full suite 570 OK (1 skipped) normal and `-W error`; 2 mutations | CONDITIONAL (met) |
+| **LFX-M10-009** wrong-level emergency response drill, offline (stale level detected by byte-identity to a synthetic canonical registry; signed disable release via the M14-002 writer; cached client recovers to last good release, fresh install uses packaged starter, online client shows level disabled with neighbours playable and no reward; re-enable with canonical version; Engine mirror refuses stale-disable replay; double-disable and below-canonical re-enable refused by Factory/drill checks only; all five profiles, Wonder_Pop from its own source rules; signs and promotes directly, not through the publish scan; plus M14-002 nits NB1/NB3/NB4) | f892c9d..e2eefb2 | full suite 591 OK (1 skipped) normal and `-W error` in an isolated lead worktree; 5 drill mutations + 1 nit mutation | CONDITIONAL (met) |
 
 LFX Unity stays NOT_RUN: an earlier Unity startup launched adb.exe; not re-launched until a desktop-only startup is verified. LFX-M14 gate still open.
 
@@ -131,7 +132,7 @@ All eight owner folders now sit on their repository's `origin/main` (ahead/behin
 | Repository | Before | Now | How |
 |---|---|---|---|
 | MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later 89be3c9 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
-| Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later 9dc9046 | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
+| Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later e2eefb2 | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
 | MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
 | Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
 | Garage_Legends | 1535189 | 50f1ef3 | Fast-forward; local CLAUDE.md edit kept. |
