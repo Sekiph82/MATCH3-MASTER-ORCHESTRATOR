@@ -12,7 +12,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 
 | Repository | Start | Now | Commits |
 |---|---|---|---|
-| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 840a79c | 59 |
+| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 89be3c9 | 61 |
 | [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 9dc9046 | 42 |
 | [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
 | [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
@@ -40,6 +40,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 | **ENG-M24-005** account/cloud consistency matrix (37 cases x 5 real profiles; guest offline play -> queued actions -> reconnect/replay -> link -> reinstall/second device -> merge conflict -> export/deletion through real runtime gates; test-side stand-ins disclosed: cloud store, deletion executor, queue payloads, diff application, sync commit, entitlement classification; eligible profiles: lost=0, double_grant=0, byte-exact restore, tampered cloud copies refused, premium/iap/ad_ssv stay ManualRequired; deletion across 11 devices and 8 cloud branches leaves no remnant in the runtime stores; Wonder_Pop refused everywhere; store restore and authoritative premium balance excluded on owner hold) | b4f1cbb..a41dccb (2 QA rounds) | Unity 3157/3157; all 5 asserts PASS, tree clean; 64 tampered-XML negatives; real-Unity mutations M1-M8 killed | round 1 CONDITIONAL (B1 TASKS overstated runtime coverage) -> round 2 CONDITIONAL (met) |
 | ENG-M24-005 nits (deletion-API check covers overloads, statics and 11 purge prefixes; exact store counts before/after deletion; second-player control asserts presence before Clear) | 2b6ffce | Unity 3157/3157 builder; lead 3188/3188 at 840a79c | PASS |
 | **ENG-M24-009** five-game demo contract (31 cases x 5 profiles through real runtime planners/gates: navigation Home->World->Chapter->Level->Result->Map, goals/moves/score, stars and unlock incl. 2-star gate, tasks, daily streak, soft economy; no ad or IAP step needed under shipped defaults; Wonder_Pop assert-only; five neutral Engine-authored demo packs, not Level Factory output; test-side stand-ins disclosed: chapters, prerequisites, star thresholds, scripted moves with no real board, verified flag, task/daily definitions, coin amounts) | e6d7af8..840a79c | Unity 3188/3188; 6 asserts PASS, tree clean; 66 negatives; runtime mutations D1-D5 killed | PASS (IMPLEMENTED_PARTIAL; backend/store sandbox and Drive evidence still open) |
+| ENG-M24-009 nits (adult ad-eligibility gate asserted as permits-but-not-activated for the four titles, matching M24-011; graph-construction refusal counted apart from navigation refusals; pack SHA and pack-neutrality tamper negatives built in a scratch clone; TASKS evidence at the merge SHA) | cd8f85e, 89be3c9 | Unity 3188/3188; 6 asserts PASS, tree clean; 72 negatives; 3 pack negatives | CONDITIONAL (met) |
 
 Mutation checks (deliberately broken mechanics) failed the matrix as expected: L/T detection off -> 10 cases; refill empty -> 25; refill RNG drift -> 20; diagonal tie-break inverted -> 5 (real Unity); single-stage cascade -> 5 + 3 golden (real Unity). Negative receipts (define added, allowUnsafeCode flipped, ignored .cs) all FAIL the assert in real Unity.
 
@@ -117,6 +118,8 @@ ENG-M24, LFX-M14 and VUF-M11 still need independent PASS. No game is integrated 
 13. **Map design (ENG-M24-009 finding):** the Engine `UnlockPlanner` treats a prerequisite level as met once it is unlocked, even if never cleared, and `requiredStars` defaults to 0, so one win can unlock a whole chain up to the next star gate; `NavigationPlanner` also does not check unlock state. The written ENG-M08-003 row does not forbid this. Is this intended map behaviour, or should prerequisites require a clear?
 14. **Monetization policy coverage (ENG-M24-009 finding):** the content receiver's forbidden-key list has no ad/placement/rewarded terms; an `x-adPlacement` key is silently dropped rather than refused (no personal data involved). Should ad keys be added to the forbidden list?
 
+**Engine safety finding (technical, no owner decision; queued for the Engine specialist):** found by the LFX-M10-009 drill and confirmed by QA in the C# runtime. After a remote disable, the content-release state keeps the known-bad release as `PreviousValid`, so a later recovery restores the wrong level; after recovery the client stays on it until a release with a higher sequence arrives. There is no known-bad/revocation list.
+
 ## Master repository housekeeping
 
 The local master folder was not a git checkout and had diverged from GitHub since 2026-11-10. It is now linked to this repository on `main`. The diverged local content is preserved verbatim on branch `archive/local-snapshot-2026-11-10` (1de2bac); nothing was deleted.
@@ -127,7 +130,7 @@ All eight owner folders now sit on their repository's `origin/main` (ahead/behin
 
 | Repository | Before | Now | How |
 |---|---|---|---|
-| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later 840a79c | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
+| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later 89be3c9 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
 | Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later 9dc9046 | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
 | MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
 | Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
