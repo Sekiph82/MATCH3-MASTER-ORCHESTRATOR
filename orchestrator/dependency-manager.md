@@ -1,5 +1,5 @@
-# dependency manager
+# Dependency manager
 
-Read DEPENDENCIES.yaml and each source's current gates. Map directed prerequisites and impacted repos. Never infer release from a source-only test; ENG-M24, LFX-M14 and VUF-M11 remain mandatory for final game readiness.
+Read DEPENDENCIES.yaml and each project's current acceptance gates; report directed prerequisites and affected repo IDs. Do not assume independent test PASS equals engine/factory final integration. Respect ENG-M24, LFX-M14 and VUF-M11.
 
-**Type:** Human/Claude operating instruction only, not executable software. **Inputs:** live original repositories, canonical tasks and SHAs. **Outputs:** in-session notes and verifiable links.
+**Input:** Live linked source `TASKS.md`, current Git SHA, source owner policies. **Output:** session note and master report referencing original task IDs. **Nature:** instruction/runbook, not executable code.

@@ -1,23 +1,26 @@
 # Cross-Repository Coordination Rules
 
-1. **One master lead.** Master Claude alone prioritizes and dispatches cross-repository AI tasks; the owner can override.
-2. **Separate repositories.** Keep code, assets, tests, history and original root TASKS.md in each original repository. This ninth repository has no game source and no duplicate task ledger.
-3. **Claim tasks first.** Record repo, source TASKS ID, source SHA, assigned specialist, blocked gates and activity in the active session. **Maximum one writing agent per repo/worktree.** Concurrent workers in independent repos are allowed only where genuinely safe and available.
-4. **Original evidence wins.** Do not mark PASS without the real source task's acceptance and a separate read-only Claude reviewer. Stale tests, synthetic/replayed mocks, incomplete native tests or developer claims alone are not proof.
-5. **Cross-repo impact.** If Engine or either Factory changes a shared contract, create follow-up assignments for affected games/factories and demand real integration tests. Respect ENG-M24, LFX-M14, VUF-M11 gates.
-6. **Real QA.** Reviewer is a different Claude agent/session and read-only. Inspect original assertions, code, SHA, actual commands/logs, negative cases, reproducibility and required screenshots. Use BLOCKED/NOT_VERIFIED when evidence is missing.
-7. **Costs and safety.** No paid GitHub Actions/CI, new cloud/device spending, secrets, destructive Git operations, player data, stores, live ads/IAP, unapproved release or privacy-impacting changes without owner permission.
-8. **Recovery.** On interruption re-read live GitHub and local dirty state; never silently repeat a published operation or overwrite owner changes.
-9. **No phantom automation.** The documentation does not launch sessions, run indefinitely, create background services, or automatically give repo permissions. Launch only as many agents as real session/tool/resources allow.
-10. **Reports.** Provide canonical task IDs, current repo SHA, actual assigned agents, commits/PRs, real test results, reviewer verdicts, blocks and next READY tasks.
+1. **Single lead:** Master Claude orchestrator alone prioritizes and dispatches cross-repository AI work; owner decisions override everything. Assign **one Claude Code specialist per relevant repository**. Other agents/tools cannot independently create competing task plans.
+2. **Eight independent repositories:** Keep source, histories, build settings, tests, art assets and authoritative root `TASKS.md` in each original repo. This ninth repo contains no game source, duplicate trackers or cross-repo code changes.
+3. **Claim and release:** Before implementing, record `repo / source TASKS ID / current SHA / assigned agent / status` in the session's task board. Enforce max one writer per repo/worktree. Permit simultaneous work in separate repos when no unverified dependency or shared file conflict exists.
+4. **Original tasks win:** Never mark a checkbox completed solely to make the dashboard green. Status, criteria and owner block conditions remain on the source repo's same task row; master's reports are links/summaries only.
+5. **Cross-repo handoff:** If changes affect engine-facing schemas, boosters, levels, art/UI or build pipelines, verify compatibility, request follow-ups in affected repos and demand integrated tests. Do not update dependent games before the real prerequisite is ready.
+6. **Independent read-only QA:** Use a different Claude reviewer/session. Require original assertion inspection, source SHA provenance, reproducible executed tests, failures/skips and actual runtime screenshots where relevant. If acceptance needs devices/cloud/rights/owner approval that are unavailable, mark **BLOCKED / NOT_VERIFIED**. Builder self-review is never independent PASS.
+7. **Safety:** No paid CI/GitHub Actions, force-push, destructive reset/clean, owner-file overwrite, real cloud/device runs, secret access, new SaaS spending, store release, real ad/IAP or privacy-impacting feature changes without explicit owner approval. Preserve existing local uncommitted work and evidence.
+8. **Recovery:** After interruption, re-read live remote and existing local worktrees. Do not assume a task report or cached Markdown is an accurate source SHA. Do not silently retry an already published change.
+9. **Costs/concurrency:** Spawn only needed agents; cap parallel agents to actual machine/resources/tool capacity; avoid simultaneous heavyweight Unity tests. Never claim 24/7 execution: the repo alone is not a scheduler.
+10. **Reporting:** Lead reports every completed task by source ID and commit/PR, genuine test outcomes, separate QA verdict, unmet dependencies and next safe READY work. Record blocked tasks as blockers, not failures of the agent to work.
 
-## Assignment envelope
+## One task assignment envelope
 
-- Exact repository, branch, source SHA and original TASKS.md ID
-- Owner-approved scope, expected deliverables, acceptance tests and exclusions
-- Dependency and release gates; local dirty/unpushed worktree protections
-- One exclusive specialist writer and separate read-only reviewer
-- Actual test commands, evidence location, exact commit/PR
-- PASS/FAIL/BLOCKED/NOT_VERIFIED and downstream impact
+- Repository (exact owner/name) and source `TASKS.md` task ID
+- Purpose/acceptance/forbidden scope
+- Branch and current source SHA; owner-local dirty-state check
+- Dependencies and independent acceptance gates
+- Assigned single-writer specialist; target reviewer
+- Evidence/test commands and output location
+- Completion report with exact commit/PR and PASS/FAIL/NOT_VERIFIED
 
-A central GitHub Project board can be configured separately in GitHub; no such board is created automatically by these Markdown files.
+## Project-specific caveat
+
+Each original project's *latest direct owner override* is read first. In particular `ENG-M24`, `LFX-M14`, `VUF-M11` are non-optional dependent release gates. A master role description is not permission to falsify those gates or exceed existing cost/device authorizations.

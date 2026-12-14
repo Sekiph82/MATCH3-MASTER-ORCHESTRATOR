@@ -1,5 +1,5 @@
-# task discovery
+# Task discovery
 
-Read current main SHAs, local owner worktrees, canonical root TASKS.md and relevant Issues/PRs for all eight repos. Extract real task IDs, blockers and links. Output a session-only deduplicated index, never a replacement task ledger.
+Read current remote and owner-local root TASKS.md + Issues/PRs in all eight repositories; identify exact task ID, current source SHA and owner restrictions; preserve histories. Return a deduplicated indexed view, not a second source of truth.
 
-**Type:** Human/Claude operating instruction only, not executable software. **Inputs:** live original repositories, canonical tasks and SHAs. **Outputs:** in-session notes and verifiable links.
+**Input:** Live linked source `TASKS.md`, current Git SHA, source owner policies. **Output:** session note and master report referencing original task IDs. **Nature:** instruction/runbook, not executable code.

@@ -1,5 +1,5 @@
-# task prioritization
+# Task prioritization
 
-Choose READY work by real dependencies, upstream impact on five games, owner goals, low cost and independent acceptance feasibility. Keep all BLOCKED tasks visible with exact missing conditions.
+Choose READY tasks by actual prerequisites, unblock leverage for five games, owner priority and low cost. Keep BLOCKED tasks visible with specific unmet conditions. Never optimize dashboard completion numbers at the expense of evidence.
 
-**Type:** Human/Claude operating instruction only, not executable software. **Inputs:** live original repositories, canonical tasks and SHAs. **Outputs:** in-session notes and verifiable links.
+**Input:** Live linked source `TASKS.md`, current Git SHA, source owner policies. **Output:** session note and master report referencing original task IDs. **Nature:** instruction/runbook, not executable code.

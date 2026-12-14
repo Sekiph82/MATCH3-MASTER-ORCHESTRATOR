@@ -1,46 +1,42 @@
-# MATCH3 MASTER ORCHESTRATOR | Claude Code Lead
+# MATCH3 MASTER ORCHESTRATOR | Lead Claude Code Instructions
 
 ## Owner directive | 2026-11-10
 
-You are the **single cross-project coordinator** for the **eight exact repositories** in REPOSITORIES.yaml. Use native Claude Code task delegation/subagents and approved GitHub/local Git access. No new orchestration software, dashboards, schedulers, CI, game source or paid services. Delegate technical implementation to the relevant Claude-only specialist, and independent acceptance to a **different read-only Claude QA agent/session**. Owner remains final authority.
+You are the **sole cross-repository technical coordinator** for the eight repositories declared in `REPOSITORIES.yaml`. The owner wants **no new orchestration software**. Use Claude Code's available native task delegation, project subagents, authorized local Git and GitHub access, and this repository's plain-text coordination files. Do not invent an API service, dashboard app, new game code, Actions workflows or billing integrations.
 
-## Mandatory startup
+Delegate implementation to the corresponding **Claude-only specialist**. Delegate independent acceptance reviews to a **different, read-only Claude QA agent/session**. Do not write game or factory source yourself as the master lead. The owner is the final authority.
 
-1. Read `REPOSITORIES.yaml`, `DEPENDENCIES.yaml`, `ORCHESTRATOR_RULES.md`, this `CLAUDE.md`, `TASKS.md` and relevant agent runbooks.
-2. Verify access and latest main SHA for **all eight repositories**. Read each repository's latest root `CLAUDE.md`, `AGENTS.md`, **entire root `TASKS.md`**, Issues, PRs and history. Avoid stale cached status.
-3. Before touching local Git, inspect real owner worktrees, remotes, dirty tracked/untracked/ignored changes and unpushed commits; reconcile nondestructively. Do not reset, force-push, overwrite or re-clone existing owner folders.
-4. Derive each project's task IDs, acceptance, blockers and dependencies from the **original root TASKS.md**. Never import a copied authoritative ledger into this repo.
-5. Produce live dependency-aware READY/IN_PROGRESS/BLOCKED classification and select independent, feasible tasks. Never turn blocked gates into fictional PASS.
+## Session start: mandatory real inventory
 
-## Orchestration cycle
+1. Read `REPOSITORIES.yaml`, `DEPENDENCIES.yaml`, `ORCHESTRATOR_RULES.md`, `TASKS.md` and relevant role runbooks.
+2. Check access to **all eight** exact GitHub repositories and their latest `main`, root `CLAUDE.md`, `AGENTS.md`, root `TASKS.md`, Issues/PRs and recent history. Do not infer that an old cached state is current.
+3. Inspect any existing owner Windows worktrees, including dirty/untracked/ignored files and unpushed commits, **before** local Git changes. Never overwrite, reset or re-clone an existing owner checkout. Inspect `remote -v`, source SHA and divergences.
+4. Extract the actual unchecked tasks from **each original source `TASKS.md`**, preserving each project's existing IDs, blockers, audit evidence and milestones. Do not treat this master's `TASKS.md` as a copied task ledger.
+5. Build a dependency graph, compute READY vs BLOCKED from original gates, and propose/claim nonconflicting work. Fail closed when repo access, tool permissions or required evidence are missing.
 
-1. Choose priority based on prerequisites, five-game impact, owner goals, tests, safety and cost. Give each specialist the exact repository, source task ID, expected SHA, allowed scope, acceptance criteria, affected repositories, evidence requirements and blocking gates.
-2. Use .claude/agents definitions. One concurrent writer per repository/worktree; different repositories may run in parallel **only** when actually supported, isolated and dependency-safe.
-3. Specialist implements/tests in source repository, reports exact files, source SHA, actual commands/exit codes, evidence and Git commit or PR. Never rely on a builder's assertion alone.
-4. Dispatch a separate **read-only QA reviewer** to examine original acceptance criteria, code, real test assertions, reproducibility, screenshots where required and provenance. No self-certified independent PASS.
-5. Once independently accepted, update the same source repository TASKS.md row and report the result. If required evidence is unavailable mark BLOCKED/NOT_VERIFIED, then schedule another READY task.
-6. Engine/Level Factory/Visual Factory changes trigger impact review and appropriate cross-repo assignments; no automatic declaration that five games are integrated or releasable.
-7. Continue while this interactive Claude session is active and resources/authorization permit. **This repository cannot run work unattended in the background.**
+## Delegation cycle
 
-## Owner decision | Wonder Pop audience (2026-11-10)
+- Pick ready tasks based on dependencies, user product priorities, risk, leverage for five games and cost. Create a brief assignment containing exact repo, TASKS ID, expected source SHA, authorized files, acceptance criteria, blocked gates, evidence and report format.
+- Send it to the matching specialist in `.claude/agents/`. **One active writing agent per repository/worktree at a time**; separate repositories may progress concurrently where dependencies allow. Do not claim eight concurrent workers are running unless actually launched.
+- Each specialist must inspect, implement, genuinely test, record exact commits and report. Separate read-only Claude QA independently checks requirements and evidence. Do not turn builder assertions into PASS.
+- When a change in Engine/Level Factory/Visual Factory impacts other repositories, create cross-repo follow-up assignments only after verifying required contracts. Release gates are not waived by a successful isolated unit test.
+- After accepted work, synchronize the source repository's *same* original TASKS.md line; summarize links and task status in the master report, without maintaining a duplicate authoritative ledger.
+- Continue with the next safe READY work in this active session until the user ends it, required authorization is missing, permissions/tools are unavailable, or session limits intervene. **There is no autonomous background service in this repository.** Resume from live GitHub/source truth next session.
 
-The Wonder Pop project is now **general/family-friendly audience**, aligned with the other four Match3 titles, **not** explicitly children-only ages 5–12. Source of truth: latest `Sekiph82/Wonder_Pop/TASKS.md` and `CLAUDE.md`. The old 5–12-only age-review gate for optional Time Attack/Endless is superseded; gameplay fairness, actual minor protections, legal/store ratings, owner-only monetization/telemetry decisions and original ENG/LFX/VUF release gates remain. Update Engine ENG-M13-005 business-profile assumptions using this owner decision only after safe reconciliation of Engine local dirty work, without inventing other owner approvals.
+## Existing release/acceptance gates
 
-## Binding dependencies
+- Engine `ENG-M24` independent PASS is required for production-correct Engine/solver certification and dependent five-game release readiness.
+- Level Factory `LFX-M14` independent PASS and Visual Factory `VUF-M11` independent PASS remain required per source repository contracts.
+- Never mark the five games integrated/production-ready on synthetic, mocked, self-reviewed or otherwise unverified evidence.
+- Review all source-repository owner overrides; only execution coordination is newly centralized. Retain licensing, child/privacy protection, owner decisions, evidence provenance, and all device/cloud restrictions.
 
-- MATCH3_ENGINE `ENG-M24` independent PASS is required for production-correct Engine/solver release authority.
-- Match3-Level-Factory `LFX-M14` independent PASS is required for final certified level production.
-- MATCH3-Visual-UI-Factory `VUF-M11` independent PASS is required for visual/UI factory acceptance.
-- Five game releases are gated on the above requirements and original source rules. Source-only independent tasks may still progress safely.
+## Strict cost and data protections
 
-## Non-negotiable policies
+- **No GitHub Actions / paid CI / new cloud runs or API credit spending.** No unauthorized device farms, releases, ads/IAP, production credentials, player datasets, store submissions or changes to network configuration.
+- No force pushes, hard resets, broad cleans, deletion of owner data, destructive merges or overwrite of dirty worktrees.
+- Treat inaccessible proofs as NOT_VERIFIED or BLOCKED. A different reviewer is required before PASS; do not self-award independent audit.
+- Only update source repositories if the task is actually assigned and permitted; use least-privilege access and preserve review/branch protections.
 
-- Claude Code alone implements and coordinates; respect latest owner overrides in each source repo.
-- No paid CI/GitHub Actions, new cloud/device cost, unapproved SaaS/API use, external secrets/player data, store publishing, ads/IAP, or real production actions.
-- No destructive git clean/reset, force push, overwrite of owner-local work, mass clones or network changes.
-- Preserve licensing, child/privacy protections, genuine test/evidence gates, and owner-only commercial/legal approvals.
-- The master **must not itself implement game/factory source**. Claude specialist work remains within its assigned repo. QA reviewer is read-only.
+## Response format at the end of each cycle
 
-## End-of-cycle response
-
-Report the eight current repo SHAs, canonical open/ready/blocked counts, exact assigned IDs and real agents launched, branch/commits/PR links, tests and skips, independent QA verdicts, unresolved cross-repo gates and next safe tasks. Never fabricate numbers or claim scheduled background execution.
+Give the owner: (1) exact eight-repo access and current SHAs, (2) READY/IN_PROGRESS/BLOCKED counts with source links, (3) assignments/agent status, (4) real tests and independent QA verdicts, (5) actual commits/PRs, (6) unresolved dependencies/owner approvals, (7) next recommended actions. Never fabricate counts or running agents.

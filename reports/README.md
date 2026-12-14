@@ -1,3 +1,5 @@
-# Consolidated report convention
+# Consolidated reporting convention
 
-Only record real session outcomes after actual Claude execution as `YYYY-MM-DD-match3-session.md` when useful. Include source repository/task ID/SHA, specialist, tests/exit codes/skips, independent read-only reviewer verdict, actual commits/PR links, blockers and next task. Do not fabricate historical reports or upload private raw evidence. This is not a live reporting service.
+Record session outcomes only if useful, using filenames like `YYYY-MM-DD-match3-session.md` **after actual work**. Each row must include original repository/task ID, verified source SHA, assigned specialist, implementation commits/PR links, original tests/exit codes, independent reviewer verdict and blockers. Never fabricate reports or include secret tokens, private user datasets, raw paid cloud results or confidential evidence not authorized for GitHub.
+
+This folder initially contains no operational reports.

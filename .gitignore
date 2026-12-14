@@ -1,4 +1,4 @@
-# Do not commit credentials or local Claude runtime details
+# Never commit credentials or local Claude runtime/session details
 .env
 .env.*
 *.token

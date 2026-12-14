@@ -1,3 +1,3 @@
-# Documentation-only dashboard placeholder
+# Dashboard placeholder (documentation only)
 
-The owner expressly requested **no new software development**. This is **not** a deployed UI or a running dashboard. The Claude lead can display a live-evidence-backed eight-project Markdown status table during its active session. A GitHub Projects board can be linked separately using the GitHub UI if desired; this scaffold does not create one.
+The owner explicitly requested **no new app or software development**. This is **not** a deployed UI or live dashboard. The master agent may present an eight-project Markdown status table directly in its active session, from fresh GitHub evidence. GitHub Projects can optionally be configured in GitHub's UI by the owner for a multi-repository board, but no board has been created or linked by this scaffold.

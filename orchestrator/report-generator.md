@@ -1,5 +1,5 @@
-# report generator
+# Report generator
 
-Produce per-repo exact SHAs, canonical source task counts, active assignments, genuine tests, external reviewer verdicts, commits/PR links, blocked dependencies and next safe tasks. Never invent live monitoring.
+Summarize per-repo exact work, open/blocked/ready source task counts, active agents, commits/PRs, actual tests, separate review status, unresolved approvals and cross-repo dependencies. No invented real-time monitoring.
 
-**Type:** Human/Claude operating instruction only, not executable software. **Inputs:** live original repositories, canonical tasks and SHAs. **Outputs:** in-session notes and verifiable links.
+**Input:** Live linked source `TASKS.md`, current Git SHA, source owner policies. **Output:** session note and master report referencing original task IDs. **Nature:** instruction/runbook, not executable code.

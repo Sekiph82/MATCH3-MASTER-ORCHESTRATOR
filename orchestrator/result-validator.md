@@ -1,5 +1,5 @@
-# result validator
+# Result validator
 
-Verify final source SHA, diff, real tests and exit codes, skipped checks and independent read-only Claude verdict. Reject self-reviewed PASS, stale SHAs and missing native evidence; route failures for remediation.
+Compare agent report to original source/commit, real test assertions, screenshots and independent read-only Claude reviewer verdict. Reject stale SHA, fabricated/skipped PASS or missing mobile/native evidence. Notify builder for repairs.
 
-**Type:** Human/Claude operating instruction only, not executable software. **Inputs:** live original repositories, canonical tasks and SHAs. **Outputs:** in-session notes and verifiable links.
+**Input:** Live linked source `TASKS.md`, current Git SHA, source owner policies. **Output:** session note and master report referencing original task IDs. **Nature:** instruction/runbook, not executable code.

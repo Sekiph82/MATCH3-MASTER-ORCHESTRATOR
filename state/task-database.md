@@ -1,9 +1,9 @@
-# Coordination state template (not an actual database)
+# Coordination state template (not a live database)
 
-No persistent live task database, scheduler or imported game tasks exist. Source repository TASKS.md files remain canonical. Re-inventory them every session.
+This file is a **schema/working note**, not an authoritative task inventory and not a persistent scheduler. Source repositories' own `TASKS.md` files remain canonical; re-read them every session and avoid stale cached statuses. No game tasks have been imported.
 
-| Repo | Source TASKS ID | Current source SHA | Dependency | Claimed by | Active status | Independent QA | PR/commit |
-|---|---|---|---|---|---|---|---|
-| _Populate only from verified live source_ | | | | | | | |
+| Repository | Source TASKS ID | Source SHA | Dependency | Agent | Claimed? | Live status | QA verdict | PR/Commit |
+|---|---|---|---|---|---|---|---|---|
+| _populate from actual live source_ | | | | | | | | |
 
-Do not store secrets, player data or owner-private evidence here.
+Do not commit secrets, local private test datasets or owner-only documents here. Do not represent this template as a live task database or running background agent.
