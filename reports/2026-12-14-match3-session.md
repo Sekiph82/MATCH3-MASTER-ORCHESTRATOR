@@ -12,7 +12,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 
 | Repository | Start | Now | Commits |
 |---|---|---|---|
-| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | b512929 | 48 |
+| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | a41dccb | 55 |
 | [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 259846f | 34 |
 | [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
 | [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
@@ -37,6 +37,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 | **ENG-M17-012 + ENG-M17-006** progress/collection field-level merge (`ProgressMergeGate`, opt-in; per-level max stars, graph-checked unlock union, collection prefix-only, RewardLedger key union with balance rebuild; fail closed on premium/iap/ad_ssv (`PremiumReconciliationOnHold`), grant-time conflict, oversize merge; Wonder_Pop always `WonderPopMergeProhibited`) | d2b53ef..a21cadc (2 QA rounds) | Unity 3084/3084; M17 (31 cases), M24-006, M24-001 asserts PASS, tree clean; real-Unity mutations A/B/C/G killed | round 1 CONDITIONAL (blocking B1: paid keys auto-merged) -> round 2 PASS |
 | ENG-M17-012 nits (iap/ad_ssv checks split; per-sub-check real-Unity mutations G1/G2/G3 killed, G4 shown equivalent because the ledger balance never decreases; round-1 mutations A/B/C rerun at final SHA; closed paid-flow source set pinned (case 07); TASKS known limitations N3/N5/N6) | b0ad3d6, 22d3159 | Unity 3089/3089; M17 (36 cases), M24-006, M24-001 asserts PASS, tree clean | CONDITIONAL (met) |
 | **ENG-M24-011** five-game feature matrix / no-gap acceptance (31 cases x 5 real profiles, 140 rows classified from runtime behaviour: 45 always-on core enabled, 82 implemented but disabled by shipped policy, 8 `GATE_PERMITS_ADULT_CONSENT_ACTIVATION_NOT_VERIFIED` (ad-eligibility and analytics-consent gates for the four general-audience titles under the 2026-10-23 business-profile decision; no SDK or serving; activation owner-reserved), 5 `GATE_ONLY_FEATURE_NOT_IMPLEMENTED` (friends/invites); child profiles stay suppressed with backend flags forced on; Wonder_Pop assert-only, all gates refuse) | 3698b75..b512929 (2 QA rounds) | Unity 3120/3120; M24-011, M24-001, M24-006, M17-012 asserts PASS, tree clean; `GO_LIVE_BLOCKERS=ads_eligibility_gate,analytics_consent_gate,friends_invites`; real-Unity mutations M1-M3, B1a, B2a, B2b killed | round 1 CONDITIONAL (B1 ads/telemetry overstated as enabled, B2 friends had no runtime) -> round 2 CONDITIONAL (met) |
+| **ENG-M24-005** account/cloud consistency matrix (37 cases x 5 real profiles; guest offline play -> queued actions -> reconnect/replay -> link -> reinstall/second device -> merge conflict -> export/deletion through real runtime gates; test-side stand-ins disclosed: cloud store, deletion executor, queue payloads, diff application, sync commit, entitlement classification; eligible profiles: lost=0, double_grant=0, byte-exact restore, tampered cloud copies refused, premium/iap/ad_ssv stay ManualRequired; deletion across 11 devices and 8 cloud branches leaves no remnant in the runtime stores; Wonder_Pop refused everywhere; store restore and authoritative premium balance excluded on owner hold) | b4f1cbb..a41dccb (2 QA rounds) | Unity 3157/3157; all 5 asserts PASS, tree clean; 64 tampered-XML negatives; real-Unity mutations M1-M8 killed | round 1 CONDITIONAL (B1 TASKS overstated runtime coverage) -> round 2 CONDITIONAL (met) |
 
 Mutation checks (deliberately broken mechanics) failed the matrix as expected: L/T detection off -> 10 cases; refill empty -> 25; refill RNG drift -> 20; diagonal tie-break inverted -> 5 (real Unity); single-stage cascade -> 5 + 3 golden (real Unity). Negative receipts (define added, allowUnsafeCode flipped, ignored .cs) all FAIL the assert in real Unity.
 
@@ -107,6 +108,8 @@ ENG-M24, LFX-M14 and VUF-M11 still need independent PASS. No game is integrated 
 8. ENG-M11-008 Addressables: committed M11 QA group uses Remote paths (owner commit 1836a65, 2026-10-19), but NeutralOfficialAddressablesEditModeTests switches it to Local on every run and rewrites content_state.bin. Owner to choose which is authoritative. Until then the lead restores Assets/AddressableAssetsData and ProjectSettings before each Unity run (no owner file changed).
 9. Engine business profile (ENG-M13-005, 2026-10-23 decision): `MonetizationEnabled=true` for the four general-audience titles conflicts with the restrictive `IapRestrictionPolicy.Default`; which one governs? (No policy value is changed by the lead.)
 10. Engine premium/purchase reconciliation for cloud save merge (ENG-M17-012 holds iap/ad_ssv/PremiumGems as ManualRequired until decided).
+11. **Privacy (ENG-M24-005, open, no decision):** Wonder_Pop deletion gates disagree. `DataExportRetentionGate` permits a user-initiated deletion request, while `DeletionFlowGate` and `SaveSnapshotGate` refuse Wonder_Pop, so the Engine has no tested way to delete a Wonder_Pop player's data. Which behaviour is intended?
+12. **Privacy/backend (ENG-M24-005):** the Engine has no deletion executor, no per-player purge (shared stores only clear everything; two stores are keyed per game) and no deletion tombstone (a device offline at deletion could re-upload). Needs a design decision for the Cloudflare backend before any release.
 
 ## Master repository housekeeping
 
@@ -118,7 +121,7 @@ All eight owner folders now sit on their repository's `origin/main` (ahead/behin
 
 | Repository | Before | Now | How |
 |---|---|---|---|
-| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later b512929 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
+| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later a41dccb | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
 | Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later 259846f | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
 | MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
 | Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
