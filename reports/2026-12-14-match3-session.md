@@ -12,7 +12,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 
 | Repository | Start | Now | Commits |
 |---|---|---|---|
-| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | f637e45 | 33 |
+| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 74202f5 | 36 |
 | [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 452a3b3 | 9 |
 | [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
 | [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
@@ -33,6 +33,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 | ENG-M24-001 hardening 2 (named exemptions, compile-define hash, all code hashed) | de86831 | Unity 3017/3017; assert PASS, tree clean | CONDITIONAL (met) |
 | ENG-M24-001 hardening 3 (exemption = ProjectAuditorSettings.asset only, more compile settings hashed, ignored files/index flags = dirty, `why=` field) | 4606371 | Unity 3017/3017 (XML sha256 6abd920e...); assert PASS, why=none | CONDITIONAL (met) |
 | **ENG-M24-006** LiveOps/content rollback slice (36 cases x 5 profiles: signed config promotion with owner approval, tamper/wrong-key rejection keeps last-known-good, v2->v1 rollback, offline fallback, expiry window edges, owner kill switch) + M24-001 nits | c450f4c..f637e45 | Unity 3053/3053 twice (XML sha256 529f1d79...); 006 and 001 asserts PASS; post-run diff: 0 compile-settings keys changed | CONDITIONAL (both conditions met) |
+| ENG-M24-006 follow-ups (pack rejections through real stage/promote flow, explicit reason asserts, until+1 edge, honest NOT_VERIFIED for trusted time and gate wiring) | 59c6f3b..74202f5 | Unity 3053/3053; 006 and 001 asserts PASS; 0 compile-settings keys changed | CONDITIONAL (met) |
 
 Mutation checks (deliberately broken mechanics) failed the matrix as expected: L/T detection off -> 10 cases; refill empty -> 25; refill RNG drift -> 20; diagonal tie-break inverted -> 5 (real Unity); single-stage cascade -> 5 + 3 golden (real Unity). Negative receipts (define added, allowUnsafeCode flipped, ignored .cs) all FAIL the assert in real Unity.
 
@@ -87,6 +88,7 @@ ENG-M24, LFX-M14 and VUF-M11 still need independent PASS. No game is integrated 
 5. Wonder Pop G07-009 age bands / LFX-M14-004; catch-up flag default OFF.
 6. G00-007 Drive policy.
 7. LFX-M14-002 offer metadata; summed mode reward caps; endless tournament bound.
+8. ENG-M11-008 Addressables: committed M11 QA group uses Remote paths (owner commit 1836a65, 2026-10-19), but NeutralOfficialAddressablesEditModeTests switches it to Local on every run and rewrites content_state.bin. Owner to choose which is authoritative. Until then the lead restores Assets/AddressableAssetsData and ProjectSettings before each Unity run (no owner file changed).
 
 ## Master repository housekeeping
 
@@ -98,7 +100,7 @@ All eight owner folders now sit on their repository's `origin/main` (ahead/behin
 
 | Repository | Before | Now | How |
 |---|---|---|---|
-| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later f637e45 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
+| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later 74202f5 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
 | Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3 | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
 | MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
 | Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
