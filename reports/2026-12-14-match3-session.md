@@ -1,0 +1,92 @@
+# Match3 lead session | 2026-12-14
+
+Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth stays each repository's own `TASKS.md`; this file only links and summarizes. Local evidence files (Unity XML/logs, assert receipts) live on the owner machine and are referenced by SHA-256 only. No GitHub Actions, paid CI, cloud runs, store, ads/IAP or production keys were used. All commits carry `[skip ci]`.
+
+## Process used
+
+- Builders: Claude specialist subagents (`.claude/agents/*`), one writer per repository, each in its own git worktree (owner checkouts untouched). They push only to `claude/<task>` branches, fast-forward, never force.
+- QA: separate read-only `qa-manager` subagent per change; verdicts below are its words.
+- Lead: re-runs tests itself (headless Unity `-batchmode -nographics`, Python suites), then fast-forwards `main` only after independent QA PASS (or CONDITIONAL with conditions met by the lead's own evidence).
+
+## Eight repositories: `main` start of day -> end of day
+
+| Repository | Start | Now | Commits |
+|---|---|---|---|
+| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 4606371 | 28 |
+| [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 452a3b3 | 9 |
+| [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
+| [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
+| [Garage_Legends](https://github.com/Sekiph82/Garage_Legends) | 197af95 | 50f1ef3 | 2 |
+| [Dino_Islands](https://github.com/Sekiph82/Dino_Islands) | ecb095a | 51678c7 | 2 |
+| [Wonder_Pop](https://github.com/Sekiph82/Wonder_Pop) | 71665d0 | 2258c20 | 2 |
+| [The_Fractured_Realms](https://github.com/Sekiph82/The_Fractured_Realms) | 980e50e | e1d2d04 | 8 |
+
+## Engine (MATCH3_ENGINE)
+
+| Task | Merged at | Lead evidence | Independent QA |
+|---|---|---|---|
+| ENG-M20-009/011/013/015 (signed LiveOps config, ES256, QA matrix, timed+endless per title) | 2683ca3, 0913494, ed3dcce | Unity EditMode 2949/2949, 2974/2974, 2976/2976 | CONDITIONAL (conditions met) |
+| ENG-M14-006 (rewarded-ad interruption/timeouts) | 9e060e2..c3fcfad (v6) | Unity 2974/2974 | CONDITIONAL (conditions met) |
+| TASKS sync (009/011/015 -> IMPLEMENTED_PARTIAL) | 7284e20, 7f78c3e | diff = TASKS.md only | PASS |
+| **ENG-M24-001** core mechanics regression (41 cases x 5 real profiles, real SDK solver, no mocks; fail-closed assert script) | 92631bb, 635298c | Unity 3017/3017; assert PASS (full SHA) | CONDITIONAL (met) |
+| ENG-M24-001 hardening 1 (independent refill/gravity/cascade oracles, real FailClosed digest, clean-tree receipts) | a82ff8a | Unity 3017/3017; assert PASS | CONDITIONAL (met) |
+| ENG-M24-001 hardening 2 (named exemptions, compile-define hash, all code hashed) | de86831 | Unity 3017/3017; assert PASS, tree clean | CONDITIONAL (met) |
+| ENG-M24-001 hardening 3 (exemption = ProjectAuditorSettings.asset only, more compile settings hashed, ignored files/index flags = dirty, `why=` field) | 4606371 | Unity 3017/3017 (XML sha256 6abd920e...); assert PASS, why=none | CONDITIONAL (met) |
+
+Mutation checks (deliberately broken mechanics) failed the matrix as expected: L/T detection off -> 10 cases; refill empty -> 25; refill RNG drift -> 20; diagonal tie-break inverted -> 5 (real Unity); single-stage cascade -> 5 + 3 golden (real Unity). Negative receipts (define added, allowUnsafeCode flipped, ignored .cs) all FAIL the assert in real Unity.
+
+**ENG-M24-001 status: IMPLEMENTED_PARTIAL, not accepted.** Still NOT_VERIFIED: release-candidate SHA rerun, per-profile PlayMode SDK DemoGame replay, LFX solver parity, redacted Drive evidence, final independent QA. Refill oracle transcribes the engine PRNG (guards drift, not design); scores 397/568/942 are regression pins.
+
+Next in progress: ENG-M24-006 (LiveOps/content rollback) as IMPLEMENTED_PARTIAL slice. ENG-M24-003 (rewarded ads) held back because it borders owner-reserved monetization policy.
+
+## Level Factory (Match3-Level-Factory)
+
+| Task | Merged at | Lead evidence | QA |
+|---|---|---|---|
+| LFX-M07-006 load-independent CPU-budget test | 80dc9f9 | Python suite | see LFX TASKS.md row |
+| LFX-M14-005 offline release-package leak scanner (+2 QA rounds) | 764e0fc..2cfb878 | Python suite | see LFX TASKS.md row |
+| LFX-M14-007 reproducible local suite receipt (+2 QA rounds: redaction, pins) | fb22ff0..452a3b3 | focused 24/24; receipt sha256 5/5 OK, no username | PASS |
+
+LFX Unity stays NOT_RUN: an earlier Unity startup launched adb.exe; not re-launched until a desktop-only startup is verified. LFX-M14 gate still open.
+
+## Visual Factory (MATCH3-Visual-UI-Factory)
+
+| Task | Merged at | Lead evidence | QA |
+|---|---|---|---|
+| IMG-V3-01/02 Codex ImageGen adapter + shared queue (ChatGPT login only, no API key fallback) | 9bbd167..fbe33d3 | 50/50 | CONDITIONAL |
+| IMG-V3-02 hardening 1-2 (no auto-retry for real provider, stderr-only quota scan) | ac9ce52, f9e0b69 | 67/67, 74/74 | PASS |
+| Python + M11 repro receipts in TASKS | aa1e516 | manifest/handoff sha256 match | CONDITIONAL (met) |
+| e2e invalid-PNG test (rebased) | e4a15b8 | full suite 672 OK (9 skipped) | PASS |
+| Lead Unity EditMode notes on 27 rows | 795c1ca, 9dec6c2 | Unity 187/187, 35 fixtures (XML sha256 4d8a0503...) | PASS (wording narrowed for M07-005, M11-003/005) |
+
+No live ImageGen run (owner session/quota). PlayMode, device and visual acceptance NOT_RUN. VUF-M11 gate still open.
+
+## Five games (documentation only; no game code before gates)
+
+Design-doc drafts for G03 reference objectives plus offline `tools/check_design_docs.py` hygiene checkers. Checkers are hygiene tools, not gates.
+
+| Game | Merged | Checker self-test (lead) | QA |
+|---|---|---|---|
+| Coral_Rescue | f4613ae, 5e1bb0c | 71/71 | PASS |
+| Garage_Legends | 7015398, 50f1ef3 | 63/63 | PASS |
+| Dino_Islands | 73853fd, 51678c7 | 76/76 | PASS |
+| Wonder_Pop | 84ab26b, 2258c20 | 73/73 | PASS |
+| The_Fractured_Realms | 3371e02..e1d2d04 (5 checker rounds after 4 QA FAILs on approval-clause bypasses) | 150/150, probes 47/47 | PASS |
+
+## Gates (unchanged)
+
+ENG-M24, LFX-M14 and VUF-M11 still need independent PASS. No game is integrated or release-ready.
+
+## Owner decisions open
+
+1. ImageGen live smoke test with owner session/quota; `codex-imagegen` vs `codex.exe`; requeue cap 3; native sizes/resize policy.
+2. Production signing keys and custody; max LiveOps record age.
+3. VUF `CURRENT_OWNER: CODEX` field.
+4. Daltonbr MIT licence use; creative proposals and trademark checks (Jurassic Jungle, Concord).
+5. Wonder Pop G07-009 age bands / LFX-M14-004; catch-up flag default OFF.
+6. G00-007 Drive policy.
+7. LFX-M14-002 offer metadata; summed mode reward caps; endless tournament bound.
+
+## Master repository housekeeping
+
+The local master folder was not a git checkout and had diverged from GitHub since 2026-11-10. It is now linked to this repository on `main`. The diverged local content is preserved verbatim on branch `archive/local-snapshot-2026-11-10` (1de2bac); nothing was deleted.
