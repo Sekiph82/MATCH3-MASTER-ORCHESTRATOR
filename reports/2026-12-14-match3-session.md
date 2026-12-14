@@ -12,7 +12,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 
 | Repository | Start | Now | Commits |
 |---|---|---|---|
-| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 22d3159 | 44 |
+| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | b512929 | 48 |
 | [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 03cead6 | 29 |
 | [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
 | [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
@@ -36,12 +36,13 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 | ENG-M24-006 follow-ups (pack rejections through real stage/promote flow, explicit reason asserts, until+1 edge, honest NOT_VERIFIED for trusted time and gate wiring) | 59c6f3b..74202f5 | Unity 3053/3053; 006 and 001 asserts PASS; 0 compile-settings keys changed | CONDITIONAL (met) |
 | **ENG-M17-012 + ENG-M17-006** progress/collection field-level merge (`ProgressMergeGate`, opt-in; per-level max stars, graph-checked unlock union, collection prefix-only, RewardLedger key union with balance rebuild; fail closed on premium/iap/ad_ssv (`PremiumReconciliationOnHold`), grant-time conflict, oversize merge; Wonder_Pop always `WonderPopMergeProhibited`) | d2b53ef..a21cadc (2 QA rounds) | Unity 3084/3084; M17 (31 cases), M24-006, M24-001 asserts PASS, tree clean; real-Unity mutations A/B/C/G killed | round 1 CONDITIONAL (blocking B1: paid keys auto-merged) -> round 2 PASS |
 | ENG-M17-012 nits (iap/ad_ssv checks split; per-sub-check real-Unity mutations G1/G2/G3 killed, G4 shown equivalent because the ledger balance never decreases; round-1 mutations A/B/C rerun at final SHA; closed paid-flow source set pinned (case 07); TASKS known limitations N3/N5/N6) | b0ad3d6, 22d3159 | Unity 3089/3089; M17 (36 cases), M24-006, M24-001 asserts PASS, tree clean | CONDITIONAL (met) |
+| **ENG-M24-011** five-game feature matrix / no-gap acceptance (31 cases x 5 real profiles, 140 rows classified from runtime behaviour: 45 always-on core enabled, 82 implemented but disabled by shipped policy, 8 `GATE_PERMITS_ADULT_CONSENT_ACTIVATION_NOT_VERIFIED` (ad-eligibility and analytics-consent gates for the four general-audience titles under the 2026-10-23 business-profile decision; no SDK or serving; activation owner-reserved), 5 `GATE_ONLY_FEATURE_NOT_IMPLEMENTED` (friends/invites); child profiles stay suppressed with backend flags forced on; Wonder_Pop assert-only, all gates refuse) | 3698b75..b512929 (2 QA rounds) | Unity 3120/3120; M24-011, M24-001, M24-006, M17-012 asserts PASS, tree clean; `GO_LIVE_BLOCKERS=ads_eligibility_gate,analytics_consent_gate,friends_invites`; real-Unity mutations M1-M3, B1a, B2a, B2b killed | round 1 CONDITIONAL (B1 ads/telemetry overstated as enabled, B2 friends had no runtime) -> round 2 CONDITIONAL (met) |
 
 Mutation checks (deliberately broken mechanics) failed the matrix as expected: L/T detection off -> 10 cases; refill empty -> 25; refill RNG drift -> 20; diagonal tie-break inverted -> 5 (real Unity); single-stage cascade -> 5 + 3 golden (real Unity). Negative receipts (define added, allowUnsafeCode flipped, ignored .cs) all FAIL the assert in real Unity.
 
 **ENG-M24-001 status: IMPLEMENTED_PARTIAL, not accepted.** Still NOT_VERIFIED: release-candidate SHA rerun, per-profile PlayMode SDK DemoGame replay, LFX solver parity, redacted Drive evidence, final independent QA. Refill oracle transcribes the engine PRNG (guards drift, not design); scores 397/568/942 are regression pins.
 
-ENG-M24-011 five-game feature matrix (branch `claude/eng-m24-011-feature-matrix` @ e746c66): lead Unity 3120/3120 and 4 asserts PASS, but QA CONDITIONAL with 2 blockers: ads/telemetry rows were labelled IMPLEMENTED_AND_ENABLED_BY_POLICY although only the eligibility/consent gate permits adult+consent (no SDK or serving; activation owner-reserved), and friends/invites was classed as implemented with no runtime. Fix in progress; not merged.
+ENG-M24-011: IMPLEMENTED_PARTIAL, merged at b512929. Go-live blockers reported by the matrix: ad-eligibility gate and analytics-consent gate (activation owner-reserved, no SDK), friends/invites (no runtime). Still NOT_VERIFIED: mode/content UI, real ad/IAP/analytics/Game Center/Play Games/friends/leaderboard SDKs or backends, devices, Drive, Factory schema parity.
 
 ENG-M17-012/006: IMPLEMENTED_PARTIAL, merged at a21cadc. Still NOT_VERIFIED: real Cloudflare save transport, two real devices, store/backend sandbox receipts, premium/purchase reconciliation (on hold, owner-reserved), redacted Drive evidence, legal/privacy sign-off.
 
@@ -115,7 +116,7 @@ All eight owner folders now sit on their repository's `origin/main` (ahead/behin
 
 | Repository | Before | Now | How |
 |---|---|---|---|
-| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later 22d3159 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
+| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later b512929 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
 | Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later 03cead6 | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
 | MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
 | Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
