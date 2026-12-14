@@ -12,7 +12,7 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 
 | Repository | Start | Now | Commits |
 |---|---|---|---|
-| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | 74202f5 | 36 |
+| [MATCH3_ENGINE](https://github.com/Sekiph82/MATCH3_ENGINE) | c1c6118 | a21cadc | 42 |
 | [Match3-Level-Factory](https://github.com/Sekiph82/Match3-Level-Factory) | 142aa3a | 001df7c | 13 |
 | [MATCH3-Visual-UI-Factory](https://github.com/Sekiph82/MATCH3-Visual-UI-Factory) | 48ce7a9 | 9dec6c2 | 9 |
 | [Coral_Rescue](https://github.com/Sekiph82/Coral_Rescue) | e629dc4 | 5e1bb0c | 2 |
@@ -34,12 +34,13 @@ Real outcomes of the 2026-12-14 interactive Claude Code session. Source of truth
 | ENG-M24-001 hardening 3 (exemption = ProjectAuditorSettings.asset only, more compile settings hashed, ignored files/index flags = dirty, `why=` field) | 4606371 | Unity 3017/3017 (XML sha256 6abd920e...); assert PASS, why=none | CONDITIONAL (met) |
 | **ENG-M24-006** LiveOps/content rollback slice (36 cases x 5 profiles: signed config promotion with owner approval, tamper/wrong-key rejection keeps last-known-good, v2->v1 rollback, offline fallback, expiry window edges, owner kill switch) + M24-001 nits | c450f4c..f637e45 | Unity 3053/3053 twice (XML sha256 529f1d79...); 006 and 001 asserts PASS; post-run diff: 0 compile-settings keys changed | CONDITIONAL (both conditions met) |
 | ENG-M24-006 follow-ups (pack rejections through real stage/promote flow, explicit reason asserts, until+1 edge, honest NOT_VERIFIED for trusted time and gate wiring) | 59c6f3b..74202f5 | Unity 3053/3053; 006 and 001 asserts PASS; 0 compile-settings keys changed | CONDITIONAL (met) |
+| **ENG-M17-012 + ENG-M17-006** progress/collection field-level merge (`ProgressMergeGate`, opt-in; per-level max stars, graph-checked unlock union, collection prefix-only, RewardLedger key union with balance rebuild; fail closed on premium/iap/ad_ssv (`PremiumReconciliationOnHold`), grant-time conflict, oversize merge; Wonder_Pop always `WonderPopMergeProhibited`) | d2b53ef..a21cadc (2 QA rounds) | Unity 3084/3084; M17 (31 cases), M24-006, M24-001 asserts PASS, tree clean; real-Unity mutations A/B/C/G killed | round 1 CONDITIONAL (blocking B1: paid keys auto-merged) -> round 2 PASS |
 
 Mutation checks (deliberately broken mechanics) failed the matrix as expected: L/T detection off -> 10 cases; refill empty -> 25; refill RNG drift -> 20; diagonal tie-break inverted -> 5 (real Unity); single-stage cascade -> 5 + 3 golden (real Unity). Negative receipts (define added, allowUnsafeCode flipped, ignored .cs) all FAIL the assert in real Unity.
 
 **ENG-M24-001 status: IMPLEMENTED_PARTIAL, not accepted.** Still NOT_VERIFIED: release-candidate SHA rerun, per-profile PlayMode SDK DemoGame replay, LFX solver parity, redacted Drive evidence, final independent QA. Refill oracle transcribes the engine PRNG (guards drift, not design); scores 397/568/942 are regression pins.
 
-ENG-M17-012/006 progress merge: in progress; first QA found a blocking issue (paid iap/ad_ssv/PremiumGems ledger keys were auto-merged), fix requested to fail closed; not merged.
+ENG-M17-012/006: IMPLEMENTED_PARTIAL, merged at a21cadc. Still NOT_VERIFIED: real Cloudflare save transport, two real devices, store/backend sandbox receipts, premium/purchase reconciliation (on hold, owner-reserved), redacted Drive evidence, legal/privacy sign-off.
 
 ENG-M24-006: IMPLEMENTED_PARTIAL. Real-Unity mutations: signature check skipped -> 18 failures; kill switch ignored -> 14. NOT_VERIFIED: real CDN/backend, devices, RC SHA rerun, Drive, trusted time for pack/event expiry, production wiring from accepted bundle to feature/event gates. Found: existing Engine tests (signed native bundle build, Addressables content build) write ProjectSettings/Addressables files during the run; hygiene follow-up queued. ENG-M24-003 (rewarded ads) held back because it borders owner-reserved monetization policy.
 
@@ -104,7 +105,7 @@ All eight owner folders now sit on their repository's `origin/main` (ahead/behin
 
 | Repository | Before | Now | How |
 |---|---|---|---|
-| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later 74202f5 | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
+| MATCH3_ENGINE | e3f4606 (1 unpushed, 71 behind) | 4606371, later a21cadc | e3f4606 already upstream as an identical patch (`git cherry` = `-`); `reset --keep`. 7 untracked files that collided with new tracked files moved to an owner-local backup folder (4 differed from upstream). |
 | Match3-Level-Factory | 7bb6504 (14 behind) | 452a3b3, later 001df7c | Fast-forward. 49 local edits kept; local LFX-M14-003 QA note in TASKS.md re-applied on top of upstream's new LFX-M14-002 note (3-way, backups of all versions kept). |
 | MATCH3-Visual-UI-Factory | e590b04 | 9dec6c2 | Fast-forward. |
 | Coral_Rescue | fb6280e | 5e1bb0c | Fast-forward; local CLAUDE.md edit kept. |
